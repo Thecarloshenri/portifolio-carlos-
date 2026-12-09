@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Henrique - Portfólio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        /* Estrutura Principal */
+        .main-wrapper {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Painel da Esquerda (Conteúdo) */
+        .left-panel {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #000000;
+            height: 100vh;
+        }
+
+        /* Nome no Topo */
+        .header-title {
+            color: #1e50ff;
+            font-size: 2.2rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Área do Conteúdo das Abas com Rolar Interno */
+        .content-display {
+            flex: 1;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            max-width: 800px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel h2 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #ff0000;
+            display: inline-block;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .tab-panel p {
+            color: #dddddd;
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        /* Estilo para esconder imagens que ainda não foram carregadas */
+        .tab-img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid #ff0000;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .tab-img[src=""], .tab-img:not([src]) {
+            display: none;
+        }
+
+        /* Botões Vermelhos na Parte Inferior */
+        .cards-container {
+            display: flex;
+            gap: 15px;
+            padding-top: 10px;
+        }
+
+        .card-btn {
+            background: transparent;
+            border: 3px solid #ff0000;
+            border-radius: 8px;
+            width: 160px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .card-btn:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255, 0, 0, 0.2);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .card-btn span {
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-align: left;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        /* Painel da Direita (Foto Lateral) */
+        .right-panel {
+            width: 350px;
+            min-width: 350px;
+            height: 100vh;
+            border-left: 5px solid #ff0000;
+            position: relative;
+            background-color: #000000;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        
+        <div class="left-panel">
+            
+            <div class="header-title">
+                CARLOS<br>HENRIQUE
+            </div>
+
+            <div class="content-display">
+                
+                <div id="sobre" class="tab-panel active">
+                    <h2>Sobre Mim</h2>
+                    <p>Prazer, me chamo Carlos, sou futuro piloto, e aluno do 3DS no ano de 2026, aqui nesse portfólio você verá apenas alguns projetos que acho legal apresentar, como gosto bastante de corrida, aqui coloquei minha equipe e o projeto do biblou, espero que com esse portfólio, aqueles que também compartilham o mesmo gosto que eu possam se inspirar e criar equipes e correr em categorias</p>
+                    <img src="" alt="" class="tab-img" onerror="this.style.display='none'">
+                </div>
+
+                <div id="racing" class="tab-panel">
+                    <h2>Henri Racing HY</h2>
+                    <p> O HR-95 é um protótipo Hypercar desenvolvido por Carlos Henrique para a Team Henri Racing. Inspirado em conceitos de endurance produzido em parceria com a oreca, o projeto busca criar um carro com personalidade, combinando desempenho, aerodinâmica e resistência. Sua proposta é competir em categorias de longa duração, como o WEC e as 24 Horas de Le Mans, representando a ambição da THR de chegar ao automobilismo mundial.
+
+                        
+                     </p>
+                    <img src="henri-racing-HY.png" alt="" class="tab-img" onerror="this.style.display='none'">
+                </div>
+
+                <div id="projetos" class="tab-panel">
+                    <h2>Meus Projetos</h2>
+                    <p> O Bibliou é um aplicativo desktop desenvolvido em Python como projeto do curso Técnico em Desenvolvimento de Sistemas. Seu objetivo é facilitar a leitura e o estudo da Bíblia, oferecendo recursos como anotações, favoritos, marcações, acompanhamento de progresso e personalização visual. O aplicativo utiliza armazenamento local, sem necessidade de cadastro ou conexão com servidores externos.
+
+                    </p>
+                    <img src="biblou.png" alt="" class="tab-img" onerror="this.style.display='none'">
+                </div>
+<div id="projetos" class="tab-panel">
+                    <h2>Meus Projetos</h2>
+                    <p>
+
+                    </p>
+                    <img src="henri-racing-HY.png" alt="" class="tab-img" onerror="this.style.display='none'">
+                </div>
+            </div>
+
+            <div class="cards-container">
+                
+                <button class="card-btn" onclick="openTab('sobre')">
+                    <span>Sobre Mim</span>
+                </button>
+
+                <button class="card-btn" onclick="openTab('racing')">
+                    <span>Henri Racing</span>
+                </button>
+
+                <button class="card-btn" onclick="openTab('projetos')">
+                    <span>Meus<br>Projetos</span>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="right-panel">
+            <img src="carloshenr1.png" alt="Foto de Perfil" class="profile-img">
+        </div>
+
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
